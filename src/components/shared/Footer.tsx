@@ -84,11 +84,6 @@ export function Footer() {
                   {t.nav.contact}
                 </Link>
               </li>
-              <li>
-                <Link to="/dashboard" className="hover:text-white transition-colors">
-                  {t.nav.dashboard}
-                </Link>
-              </li>
             </ul>
           </div>
 

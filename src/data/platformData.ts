@@ -94,9 +94,9 @@ export interface SystemComponentStatus {
 export const SYSTEM_COMPONENTS: SystemComponentStatus[] = [
   { id: 'website', state: 'operational', integrationTarget: 'Static Web Frontend' },
   { id: 'auth', state: 'pending', integrationTarget: 'Supabase Authentication' },
-  { id: 'payment', state: 'pending', integrationTarget: 'USDT TRC20 Verifier' },
-  { id: 'miningProvider', state: 'unavailable', integrationTarget: 'Scrypt Hardware Cluster' },
-  { id: 'miningPool', state: 'unavailable', integrationTarget: 'Stratum Scrypt Pool' },
+  { id: 'payment', state: 'operational', integrationTarget: 'Fixed USDT TRC20 Deposit Address' },
+  { id: 'miningProvider', state: 'pending', integrationTarget: 'Scrypt Hardware Cluster' },
+  { id: 'miningPool', state: 'pending', integrationTarget: 'Stratum Scrypt Pool' },
 ];
 
 /**
@@ -106,7 +106,7 @@ export const SYSTEM_COMPONENTS: SystemComponentStatus[] = [
 export const PLATFORM_USDT_DEPOSIT_ADDRESS =
   (typeof import.meta !== 'undefined' &&
     (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_USDT_DEPOSIT_ADDRESS?.trim()) ||
-  'THashNovaFixedUsdtTrc20Addr000001';
+  'TKZnN4u5L11Da5W8svvV1SnVuQRe6bKaqt';
 
 /** Public mining statistics (update when live infrastructure is connected) */
 export const PUBLIC_MINING_STATS = {
