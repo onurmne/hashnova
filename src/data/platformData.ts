@@ -99,6 +99,84 @@ export const SYSTEM_COMPONENTS: SystemComponentStatus[] = [
   { id: 'miningPool', state: 'unavailable', integrationTarget: 'Stratum Scrypt Pool' },
 ];
 
+/**
+ * Fixed USDT (TRC20) deposit address shown to all users.
+ * Replace with your real TRON wallet address before going live.
+ */
+export const PLATFORM_USDT_DEPOSIT_ADDRESS =
+  (typeof import.meta !== 'undefined' &&
+    (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_USDT_DEPOSIT_ADDRESS?.trim()) ||
+  'THashNovaFixedUsdtTrc20Addr000001';
+
+/** Public mining statistics (update when live infrastructure is connected) */
+export const PUBLIC_MINING_STATS = {
+  totalHashrateGh: 12.4,
+  activeWorkers: 186,
+  miningDevices: 42,
+  poolPerformancePercent: 98.6,
+  lastUpdatedLabel: 'Live sample feed',
+};
+
+export interface PublicPaymentRecord {
+  id: string;
+  txHash: string;
+  type: 'deposit' | 'withdrawal';
+  amountUsdt: number;
+  network: string;
+  timestamp: string;
+  status: 'completed' | 'pending';
+}
+
+/** Sample recent payments shown on the public payments page */
+export const SAMPLE_PUBLIC_PAYMENTS: PublicPaymentRecord[] = [
+  {
+    id: 'pay-001',
+    txHash: 'a1b2c3d4e5f6789012345678abcdef9012345678abcdef9012345678abcdef12',
+    type: 'deposit',
+    amountUsdt: 500,
+    network: 'TRC20',
+    timestamp: '2026-12-02 18:42',
+    status: 'completed',
+  },
+  {
+    id: 'pay-002',
+    txHash: 'b2c3d4e5f6789012345678abcdef9012345678abcdef9012345678abcdef1234',
+    type: 'deposit',
+    amountUsdt: 100,
+    network: 'TRC20',
+    timestamp: '2026-12-02 14:15',
+    status: 'completed',
+  },
+  {
+    id: 'pay-003',
+    txHash: 'c3d4e5f6789012345678abcdef9012345678abcdef9012345678abcdef123456',
+    type: 'withdrawal',
+    amountUsdt: 75.5,
+    network: 'TRC20',
+    timestamp: '2026-12-01 21:08',
+    status: 'completed',
+  },
+  {
+    id: 'pay-004',
+    txHash: 'd4e5f6789012345678abcdef9012345678abcdef9012345678abcdef12345678',
+    type: 'deposit',
+    amountUsdt: 2000,
+    network: 'TRC20',
+    timestamp: '2026-12-01 11:30',
+    status: 'completed',
+  },
+  {
+    id: 'pay-005',
+    txHash: 'e5f6789012345678abcdef9012345678abcdef9012345678abcdef1234567890',
+    type: 'withdrawal',
+    amountUsdt: 120,
+    network: 'TRC20',
+    timestamp: '2026-11-30 16:55',
+    status: 'completed',
+  },
+];
+
+
 // ============================================================================
 // SAMPLE DATA FOR USER & ADMIN DASHBOARD PROTOTYPES ONLY
 // Clearly marked in UI as sample data. Never displayed as live public metrics.
@@ -308,6 +386,7 @@ export const INITIAL_ADMIN_AUDIT_LOGS: AdminSampleAuditLog[] = [
     severity: 'warning',
   },
 ];
+
 // ============================================================================
 // Sample chart series for dashboard prototypes only
 // ============================================================================

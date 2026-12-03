@@ -29,7 +29,7 @@ import { useAppState } from '../../context/AppStateContext';
 import { useToast } from '../../context/ToastContext';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { INTEGRATION_MANIFEST } from '../../services/api';
-import { formatUsdt } from '../../utils/mining';
+import { calculatePackageRewards, formatHashrate, formatUsdt } from '../../utils/mining';
 import { BalanceCard } from '../../components/shared/BalanceCard';
 import { Button } from '../../components/shared/Button';
 import { DataTable, type DataTableColumn } from '../../components/shared/DataTable';

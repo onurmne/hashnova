@@ -89,11 +89,6 @@ export function Footer() {
                   {t.nav.dashboard}
                 </Link>
               </li>
-              <li>
-                <Link to="/admin" className="hover:text-white transition-colors">
-                  {t.nav.adminPanel}
-                </Link>
-              </li>
             </ul>
           </div>
 

@@ -196,6 +196,8 @@ export interface TranslationDictionary {
     pageSubtitle: string;
     pendingNoticeTitle: string;
     pendingNoticeBody: string;
+    liveFeedTitle: string;
+    liveFeedBody: string;
     endpointLabel: string;
     lastSyncLabel: string;
     notConnectedValue: string;
@@ -435,6 +437,7 @@ export interface TranslationDictionary {
       networkLabel: string;
       addressLabel: string;
       addressPlaceholder: string;
+      fixedAddressNote: string;
       qrTitle: string;
       qrPlaceholder: string;
       instructionsTitle: string;

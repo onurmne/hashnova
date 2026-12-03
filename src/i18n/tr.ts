@@ -282,6 +282,9 @@ export const tr: TranslationDictionary = {
     pageTitle: 'Madencilik İstatistikleri',
     pageSubtitle: 'Canlı Scrypt havuzu ve işçi raporlaması için hazırlanmış genel telemetri ekranı.',
     pendingNoticeTitle: 'Altyapı Bekleniyor',
+    liveFeedTitle: 'Ağ Özeti',
+    liveFeedBody:
+      'HASHNOVA kapasite filosu için birleştirilmiş Scrypt hashrate, worker ve havuz metrikleri.',
     pendingNoticeBody:
       'Canlı hashrate, işçi sayısı, donanım filosu ve havuz verimliliği yalnızca gerçek madencilik altyapı API servisleri bağlanıp doğrulandıktan sonra burada gösterilecektir.',
     endpointLabel: 'Telemetri Kaynağı',
@@ -657,12 +660,14 @@ export const tr: TranslationDictionary = {
     },
     deposit: {
       title: 'USDT (TRC20) Yatır',
-      subtitle: 'Canlı saklama adresleri sağlandığında TRC20 işlem özetinizi doğrulama için gönderin.',
+      subtitle: 'USDT (TRC20) ağında sabit platform adresine transfer yapın, ardından işlem hash\'inizi doğrulama için gönderin.',
       notConnectedBanner:
         'TRC20 saklama düğümü henüz bağlı değildir. Bu önyüz aşamasında gerçek yatırım adresi üretilmez.',
       networkLabel: 'Ağ',
       addressLabel: 'Atanan Yatırım Adresi',
       addressPlaceholder: 'Yatırım Adresi Arka Uç Entegrasyonu Bekliyor',
+      fixedAddressNote:
+        'Bu sabit adrese yalnızca TRC20 (TRON) ağında USDT gönderin. Ödeme sonrası işlem hash\'inizi doğrulama için aşağıya girin.',
       qrTitle: 'QR Kod Yer Tutucusu',
       qrPlaceholder: 'Doğrulanmış bir TRC20 saklama adresi atandığında QR kod burada oluşturulacaktır.',
       instructionsTitle: 'Yatırım Talimatları',

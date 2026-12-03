@@ -282,6 +282,9 @@ export const en: TranslationDictionary = {
     pageTitle: 'Mining Statistics',
     pageSubtitle: 'Public telemetry surface prepared for live Scrypt pool and worker reporting.',
     pendingNoticeTitle: 'Infrastructure Pending',
+    liveFeedTitle: 'Network Overview',
+    liveFeedBody:
+      'Aggregated Scrypt hashrate, worker and pool metrics for the HASHNOVA capacity fleet.',
     pendingNoticeBody:
       'Live hashrate, worker count, hardware fleet size, and pool efficiency will display here only after real mining infrastructure APIs are connected and verified.',
     endpointLabel: 'Telemetry Source',
@@ -657,12 +660,14 @@ export const en: TranslationDictionary = {
     },
     deposit: {
       title: 'Deposit USDT (TRC20)',
-      subtitle: 'Submit a TRC20 transaction reference once live custody addresses are provisioned.',
+      subtitle: 'Transfer USDT (TRC20) to the platform deposit address, then submit your transaction hash for verification.',
       notConnectedBanner:
         'TRC20 custody node is not connected yet. No real deposit address is generated in this frontend phase.',
       networkLabel: 'Network',
       addressLabel: 'Assigned Deposit Address',
       addressPlaceholder: 'Deposit Address Pending Backend Integration',
+      fixedAddressNote:
+        'Send only USDT on the TRC20 (TRON) network to this fixed address. After payment, submit your transaction hash below for verification.',
       qrTitle: 'QR Code Placeholder',
       qrPlaceholder: 'QR code will render when a verified TRC20 custody address is assigned.',
       instructionsTitle: 'Deposit Instructions',

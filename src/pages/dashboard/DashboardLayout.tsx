@@ -109,12 +109,6 @@ export function DashboardLayout({ title, subtitle, children }: DashboardLayoutPr
 
   const footerItems: SidebarNavItem[] = [
     {
-      id: 'admin',
-      label: t.dashboard.shell.switchAdmin,
-      icon: SlidersHorizontal,
-      to: '/admin',
-    },
-    {
       id: 'public',
       label: t.dashboard.shell.publicSite,
       icon: Home,
@@ -146,14 +140,7 @@ export function DashboardLayout({ title, subtitle, children }: DashboardLayoutPr
           title={title}
           subtitle={subtitle}
           onMenuOpen={() => setMobileOpen(true)}
-          rightActions={
-            <Link
-              to="/admin"
-              className="hidden sm:inline-flex items-center px-3 py-1.5 rounded-lg bg-[#111E32] border border-[#1E3354] text-xs font-medium text-slate-200 hover:text-white hover:border-[#2C4A78] transition-colors whitespace-nowrap shrink-0"
-            >
-              {t.dashboard.shell.switchAdmin}
-            </Link>
-          }
+          rightActions={undefined}
         />
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl w-full mx-auto">
