@@ -308,3 +308,33 @@ export const INITIAL_ADMIN_AUDIT_LOGS: AdminSampleAuditLog[] = [
     severity: 'warning',
   },
 ];
+// ============================================================================
+// Sample chart series for dashboard prototypes only
+// ============================================================================
+
+export interface SampleChartPoint {
+  label: string;
+  value: number;
+}
+
+/** Sample daily earnings (USDT) for charts — labeled Sample Data in UI */
+export const SAMPLE_EARNINGS_SERIES: SampleChartPoint[] = [
+  { label: 'Mon', value: 3.12 },
+  { label: 'Tue', value: 3.45 },
+  { label: 'Wed', value: 2.98 },
+  { label: 'Thu', value: 3.61 },
+  { label: 'Fri', value: 3.28 },
+  { label: 'Sat', value: 3.52 },
+  { label: 'Sun', value: 3.40 },
+];
+
+/** Sample performance index for mining charts — labeled Sample Data in UI */
+export const SAMPLE_PERFORMANCE_SERIES: SampleChartPoint[] = [
+  { label: 'Mon', value: 92 },
+  { label: 'Tue', value: 95 },
+  { label: 'Wed', value: 88 },
+  { label: 'Thu', value: 97 },
+  { label: 'Fri', value: 94 },
+  { label: 'Sat', value: 96 },
+  { label: 'Sun', value: 93 },
+];
