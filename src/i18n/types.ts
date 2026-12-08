@@ -122,6 +122,7 @@ export interface TranslationDictionary {
       title: string;
       subtitle: string;
       pendingBanner: string;
+      liveBanner: string;
       metrics: {
         totalHashrate: string;
         activeWorkers: string;

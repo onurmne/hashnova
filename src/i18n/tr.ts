@@ -180,8 +180,9 @@ export const tr: TranslationDictionary = {
     },
     statisticsSection: {
       title: 'Madencilik İstatistikleri',
-      subtitle: 'Scrypt madencilik kümeleri bağlanıp doğrulandığında canlı altyapı metrikleri otomatik olarak dolacaktır.',
+      subtitle: 'Aktif madencilik paketlerine göre tahsis edilen Scrypt kapasitesi ve işçi sayıları.',
       pendingBanner: 'Altyapı Bekleniyor — Harici Scrypt madencilik telemetrisi henüz bağlı değil.',
+      liveBanner: 'Ağ kapasite metrikleri satılan paket tahsislerinden türetilir (dahili model — harici madencilik havuzu yok).',
       metrics: {
         totalHashrate: 'Toplam Hashrate',
         activeWorkers: 'Aktif İşçiler',
@@ -280,7 +281,7 @@ export const tr: TranslationDictionary = {
   },
   statisticsPage: {
     pageTitle: 'Madencilik İstatistikleri',
-    pageSubtitle: 'Canlı Scrypt havuzu ve işçi raporlaması için hazırlanmış genel telemetri ekranı.',
+    pageSubtitle: 'Satılan paket tahsislerinden türetilen kapasite metrikleri (dahili hash modeli — harici havuz yok).',
     pendingNoticeTitle: 'Altyapı Bekleniyor',
     liveFeedTitle: 'Ağ Özeti',
     liveFeedBody:

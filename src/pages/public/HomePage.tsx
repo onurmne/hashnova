@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import {
   MINING_PACKAGES,
+  PUBLIC_MINING_STATS,
   SYSTEM_COMPONENTS,
   type MiningPackageSpec,
 } from '../../data/platformData';
@@ -245,33 +246,33 @@ export function HomePage() {
             </Link>
           </div>
 
-          <div className="mb-8 p-4 rounded-xl bg-[#111E32] border border-[#F59E0B]/35 text-sm text-[#FCD34D]">
-            {t.home.statisticsSection.pendingBanner}
+          <div className="mb-8 p-4 rounded-xl bg-[#111E32] border border-[#20D6C5]/30 text-sm text-slate-300">
+            {t.home.statisticsSection.liveBanner}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <StatisticsCard
               label={t.home.statisticsSection.metrics.totalHashrate}
-              value={t.common.infrastructurePending}
-              status="pending"
+              value={`${PUBLIC_MINING_STATS.totalHashrateGh} GH/s`}
+              status="operational"
               surface="dark"
             />
             <StatisticsCard
               label={t.home.statisticsSection.metrics.activeWorkers}
-              value={t.common.infrastructurePending}
-              status="pending"
+              value={String(PUBLIC_MINING_STATS.activeWorkers)}
+              status="operational"
               surface="dark"
             />
             <StatisticsCard
               label={t.home.statisticsSection.metrics.miningDevices}
-              value={t.common.infrastructurePending}
-              status="unavailable"
+              value={String(PUBLIC_MINING_STATS.miningDevices)}
+              status="operational"
               surface="dark"
             />
             <StatisticsCard
               label={t.home.statisticsSection.metrics.poolPerformance}
-              value={t.common.infrastructurePending}
-              status="unavailable"
+              value={`${PUBLIC_MINING_STATS.poolPerformancePercent}%`}
+              status="operational"
               surface="dark"
             />
           </div>

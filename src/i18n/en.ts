@@ -180,8 +180,9 @@ export const en: TranslationDictionary = {
     },
     statisticsSection: {
       title: 'Mining Statistics',
-      subtitle: 'Live infrastructure metrics will populate automatically once Scrypt mining clusters are connected and verified.',
+      subtitle: 'Allocated Scrypt capacity and worker counts based on active mining packages.',
       pendingBanner: 'Infrastructure Pending — External Scrypt mining telemetry is not connected yet.',
+      liveBanner: 'Network capacity metrics are derived from sold package allocations (internal model — no external mining pool).',
       metrics: {
         totalHashrate: 'Total Hashrate',
         activeWorkers: 'Active Workers',
@@ -280,7 +281,7 @@ export const en: TranslationDictionary = {
   },
   statisticsPage: {
     pageTitle: 'Mining Statistics',
-    pageSubtitle: 'Public telemetry surface prepared for live Scrypt pool and worker reporting.',
+    pageSubtitle: 'Capacity metrics derived from sold package allocations (internal hash model — no external pool).',
     pendingNoticeTitle: 'Infrastructure Pending',
     liveFeedTitle: 'Network Overview',
     liveFeedBody:
