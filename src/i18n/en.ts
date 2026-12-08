@@ -338,11 +338,11 @@ export const en: TranslationDictionary = {
       },
       miningProvider: {
         name: 'Mining Provider',
-        description: 'External Scrypt ASIC data center telemetry and hardware provisioning API.',
+        description: 'Internal hash-power allocation derived from sold packages (no external ASIC API).',
       },
       miningPool: {
         name: 'Mining Pool',
-        description: 'Stratum Scrypt pool connectivity, share validation, and reward accounting.',
+        description: 'Internal reward ledger: daily rewards calculated from package rates, not an external mining pool.',
       },
     },
   },

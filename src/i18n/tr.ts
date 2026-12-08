@@ -338,11 +338,11 @@ export const tr: TranslationDictionary = {
       },
       miningProvider: {
         name: 'Madencilik Sağlayıcısı',
-        description: 'Harici Scrypt ASIC veri merkezi telemetrisi ve donanım tahsis API servisi.',
+        description: 'Satılan paketlerden türetilen dahili hash gücü tahsisi (harici ASIC API yok).',
       },
       miningPool: {
         name: 'Madencilik Havuzu',
-        description: 'Stratum Scrypt havuz bağlantısı, pay doğrulaması ve ödül muhasebesi.',
+        description: 'Dahili ödül defteri: günlük kazanç paket oranlarından hesaplanır, harici havuz yok.',
       },
     },
   },
