@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Info } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { isSupabaseConfigured } from '../../lib/supabase';
 import { LanguageSwitcher } from '../../components/shared/LanguageSwitcher';
 import { Logo } from '../../components/shared/Logo';
 
@@ -28,10 +29,12 @@ export function AuthLayout({ children }: { children: React.ReactNode }) {
 
       <main className="flex-1 flex items-center justify-center px-4 py-10">
         <div className="w-full max-w-md space-y-5">
-          <div className="p-3.5 rounded-xl bg-[#111E32] border border-[#1E3354] flex items-start gap-2.5 text-xs text-slate-300 leading-relaxed">
-            <Info className="w-4 h-4 text-[#20D6C5] shrink-0 mt-0.5" aria-hidden="true" />
-            <span>{t.auth.prototypeBanner}</span>
-          </div>
+          {!isSupabaseConfigured && (
+            <div className="p-3.5 rounded-xl bg-[#111E32] border border-[#F59E0B]/40 flex items-start gap-2.5 text-xs text-[#FCD34D] leading-relaxed">
+              <Info className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+              <span>{t.auth.prototypeBanner}</span>
+            </div>
+          )}
           <div className="rounded-xl bg-[#111E32] border border-[#1E3354] p-6 sm:p-8 shadow-xl">
             {children}
           </div>
