@@ -16,6 +16,7 @@ import {
   Users,
 } from 'lucide-react';
 import { useAppState } from '../../context/AppStateContext';
+import { signOut } from '../../lib/auth';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { DashboardHeader } from '../../components/shared/DashboardHeader';
 import { Sidebar, type SidebarNavItem } from '../../components/shared/Sidebar';
@@ -118,7 +119,8 @@ export function DashboardLayout({ title, subtitle, children }: DashboardLayoutPr
       id: 'logout',
       label: t.dashboard.shell.nav.logout,
       icon: LogOut,
-      onClick: () => {
+      onClick: async () => {
+        await signOut();
         setPreviewSignedIn(false);
         navigate('/login');
       },

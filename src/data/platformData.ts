@@ -93,7 +93,7 @@ export interface SystemComponentStatus {
 
 export const SYSTEM_COMPONENTS: SystemComponentStatus[] = [
   { id: 'website', state: 'operational', integrationTarget: 'Static Web Frontend' },
-  { id: 'auth', state: 'pending', integrationTarget: 'Supabase Authentication' },
+  { id: 'auth', state: 'operational', integrationTarget: 'Supabase Authentication' },
   { id: 'payment', state: 'operational', integrationTarget: 'Fixed USDT TRC20 Deposit Address' },
   { id: 'miningProvider', state: 'operational', integrationTarget: 'Internal hash allocation (sold packages)' },
   { id: 'miningPool', state: 'operational', integrationTarget: 'Internal reward ledger (no external pool)' },

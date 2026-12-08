@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { CheckCircle2 } from 'lucide-react';
 import { useToast } from '../../context/ToastContext';
 import { useLanguage } from '../../i18n/LanguageContext';
-import { authServiceStub } from '../../services/api';
+import { useAppState } from '../../context/AppStateContext';
+import { signUpWithEmail } from '../../lib/auth';
 import { validateRegisterForm, type RegisterInput } from '../../utils/validation';
 import { Button } from '../../components/shared/Button';
 import { AuthLayout } from './AuthLayout';
@@ -11,6 +12,9 @@ import { AuthLayout } from './AuthLayout';
 export function RegisterPage() {
   const { t } = useLanguage();
   const { showToast } = useToast();
+  const { setPreviewSignedIn } = useAppState();
+  const navigate = useNavigate();
+
   const [form, setForm] = useState<RegisterInput>({
     fullName: '',
     email: '',
@@ -20,6 +24,7 @@ export function RegisterPage() {
   });
   const [errors, setErrors] = useState<Partial<Record<keyof RegisterInput, string>>>({});
   const [validatedSuccess, setValidatedSuccess] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -36,8 +41,22 @@ export function RegisterPage() {
     }
 
     setErrors({});
-    await authServiceStub.signUpWithEmail(form.fullName, form.email, form.password);
+    setLoading(true);
+    const res = await signUpWithEmail(form.fullName, form.email, form.password);
+    setLoading(false);
+
+    if (!res.ok) {
+      showToast(res.error, 'error');
+      return;
+    }
+
     setValidatedSuccess(true);
+    if (res.session) {
+      setPreviewSignedIn(true);
+      showToast(t.auth.register.successMessage, 'success');
+      navigate('/dashboard');
+      return;
+    }
     showToast(t.auth.register.successMessage, 'info');
   };
 
@@ -53,18 +72,11 @@ export function RegisterPage() {
           <div className="p-4 rounded-xl bg-[#080F1D] border border-[#22C55E]/35 space-y-4 text-center">
             <CheckCircle2 className="w-8 h-8 text-[#22C55E] mx-auto" aria-hidden="true" />
             <p className="text-sm text-slate-200 leading-relaxed">{t.auth.register.successMessage}</p>
-            <div className="flex flex-col gap-2">
-              <Link to="/verify-email">
-                <Button variant="primary" fullWidth size="sm">
-                  {t.auth.verifyEmail.title}
-                </Button>
-              </Link>
-              <Link to="/login">
-                <Button variant="ghost" fullWidth size="sm">
-                  {t.auth.register.loginLink}
-                </Button>
-              </Link>
-            </div>
+            <Link to="/login">
+              <Button variant="primary" fullWidth size="sm">
+                {t.auth.login.submitButton}
+              </Button>
+            </Link>
           </div>
         ) : (
           <form onSubmit={handleSubmit} noValidate className="space-y-4">
@@ -99,10 +111,7 @@ export function RegisterPage() {
             </div>
 
             <div>
-              <label
-                htmlFor="reg-password"
-                className="block text-sm font-medium text-slate-200 mb-1.5"
-              >
+              <label htmlFor="reg-password" className="block text-sm font-medium text-slate-200 mb-1.5">
                 {t.auth.register.passwordLabel}
               </label>
               <input
@@ -117,10 +126,7 @@ export function RegisterPage() {
             </div>
 
             <div>
-              <label
-                htmlFor="reg-confirm"
-                className="block text-sm font-medium text-slate-200 mb-1.5"
-              >
+              <label htmlFor="reg-confirm" className="block text-sm font-medium text-slate-200 mb-1.5">
                 {t.auth.register.confirmPasswordLabel}
               </label>
               <input
@@ -156,8 +162,8 @@ export function RegisterPage() {
               )}
             </div>
 
-            <Button type="submit" variant="primary" fullWidth>
-              {t.auth.register.submitButton}
+            <Button type="submit" variant="primary" fullWidth disabled={loading}>
+              {loading ? t.common.loading : t.auth.register.submitButton}
             </Button>
           </form>
         )}
